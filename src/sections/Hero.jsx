@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { profile } from '../data/profile'
 import { ui } from '../data/site'
-import BadgeFallback from '../components/badge/BadgeFallback'
+import Badge from '../components/badge/Badge'
 import ResumeModal from '../components/ResumeModal'
 import Reveal from '../components/motion/Reveal'
 import { ArrowIcon, GitHubIcon, LinkedInIcon } from '../components/ui/Icons'
@@ -51,7 +51,7 @@ export default function Hero() {
         </div>
 
         <Reveal delay={0.15} y={-24} className="relative flex justify-center lg:-mt-24 lg:self-start">
-          <BadgeFallback />
+          <Badge />
         </Reveal>
       </div>
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
