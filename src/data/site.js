@@ -11,6 +11,7 @@ export const nav = [
 
 export const ui = {
   skipLink: 'Pular para o conteúdo',
+  loading: 'Carregando o portfólio',
   navLabel: 'Navegação principal',
   notFoundTitle: 'Página não encontrada',
   notFoundBody: 'O endereço não existe ou foi movido.',

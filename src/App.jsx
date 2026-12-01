@@ -1,4 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { LazyMotion, domAnimation } from 'framer-motion'
+import Loader from './components/layout/Loader'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
 import ProjectDetail from './pages/ProjectDetail'
@@ -18,8 +20,11 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppRoutes />
-    </BrowserRouter>
+    <LazyMotion features={domAnimation}>
+      <BrowserRouter>
+        <Loader />
+        <AppRoutes />
+      </BrowserRouter>
+    </LazyMotion>
   )
 }

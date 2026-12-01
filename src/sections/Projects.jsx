@@ -8,10 +8,11 @@ import Tabs from '../components/ui/Tabs'
 import Chip from '../components/ui/Chip'
 import ProjectCover from '../components/ui/ProjectCover'
 import { ArrowIcon, LockIcon } from '../components/ui/Icons'
+import Reveal from '../components/motion/Reveal'
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index }) {
   return (
-    <li className="card group flex flex-col overflow-hidden hover:-translate-y-1 hover:border-accent/40 hover:shadow-[var(--shadow-glow)] motion-reduce:hover:translate-y-0">
+    <Reveal as="li" delay={index * 0.08} className="card group flex flex-col overflow-hidden hover:-translate-y-1 hover:border-accent/40 hover:shadow-[var(--shadow-glow)] motion-reduce:hover:translate-y-0">
       <ProjectCover project={project} />
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-center gap-2 text-xs text-muted">
@@ -35,7 +36,7 @@ function ProjectCard({ project }) {
           {ui.projects.details} <ArrowIcon />
         </Link>
       </div>
-    </li>
+    </Reveal>
   )
 }
 
@@ -53,7 +54,7 @@ export default function Projects() {
         {(active) =>
           active === 'projects' ? (
             <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((p) => <ProjectCard key={p.slug} project={p} />)}
+              {projects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
             </ul>
           ) : (
             <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

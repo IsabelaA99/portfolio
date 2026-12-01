@@ -4,6 +4,7 @@ import { ui } from '../data/site'
 import SectionHeader from '../components/ui/SectionHeader'
 import { ArrowIcon, GitHubIcon, LinkedInIcon } from '../components/ui/Icons'
 import { buildMailto } from '../lib/mailto'
+import Reveal from '../components/motion/Reveal'
 
 const inputClass =
   'w-full rounded-xl border border-line bg-space-900/80 px-4 py-3 text-ink placeholder:text-muted/60 focus:border-accent focus:outline-none'
@@ -26,7 +27,7 @@ export default function Contact() {
         <p className="mt-6 max-w-2xl text-lg text-muted">{t.intro}</p>
       </SectionHeader>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
+      <Reveal className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
         <ul className="flex flex-col gap-3">
           <li>
             <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="card flex items-center gap-4 p-5 hover:border-accent/40">
@@ -68,7 +69,7 @@ export default function Contact() {
             {t.submit} <ArrowIcon />
           </button>
         </form>
-      </div>
+      </Reveal>
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import { about } from '../data/profile'
 import { ui } from '../data/site'
 import SectionHeader from '../components/ui/SectionHeader'
+import Reveal from '../components/motion/Reveal'
 
 export default function About() {
   return (
@@ -11,15 +12,15 @@ export default function About() {
 
       <ul className="grid gap-4 md:grid-cols-3">
         {about.pillars.map((pillar, i) => (
-          <li key={pillar.title} className="card p-6 hover:border-accent/40 hover:shadow-[var(--shadow-glow)]">
+          <Reveal as="li" delay={i * 0.08} key={pillar.title} className="card p-6 hover:border-accent/40 hover:shadow-[var(--shadow-glow)]">
             <span aria-hidden="true" className="font-display text-sm font-semibold text-accent">0{i + 1}</span>
             <h3 className="mt-3 font-display text-xl font-semibold">{pillar.title}</h3>
             <p className="mt-2 leading-relaxed text-muted">{pillar.body}</p>
-          </li>
+          </Reveal>
         ))}
       </ul>
 
-      <div className="mt-14 grid gap-10 lg:grid-cols-2">
+      <Reveal className="mt-14 grid gap-10 lg:grid-cols-2">
         <div>
           <h3 className="mb-5 font-display text-sm font-semibold tracking-[0.2em] text-muted uppercase">{ui.about.metricsTitle}</h3>
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -45,7 +46,7 @@ export default function About() {
             ))}
           </ol>
         </div>
-      </div>
+      </Reveal>
     </section>
   )
 }

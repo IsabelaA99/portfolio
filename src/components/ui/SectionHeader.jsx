@@ -1,7 +1,9 @@
+import Reveal from '../motion/Reveal'
+
 /** Cabeçalho numerado de seção: "Sobre / 01", título em duas linhas e divisória. */
 export default function SectionHeader({ id, label, number, title, children }) {
   return (
-    <header className="mb-10 sm:mb-14">
+    <Reveal as="header" className="mb-10 sm:mb-14">
       <p className="mb-4 font-display text-xs font-semibold tracking-[0.2em] text-accent uppercase">
         {label} <span className="text-muted">/ {number}</span>
       </p>
@@ -11,6 +13,6 @@ export default function SectionHeader({ id, label, number, title, children }) {
       </h2>
       <div aria-hidden="true" className="mt-6 h-px w-full bg-gradient-to-r from-accent/50 via-line to-transparent" />
       {children}
-    </header>
+    </Reveal>
   )
 }

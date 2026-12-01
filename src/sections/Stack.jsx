@@ -3,6 +3,7 @@ import { stack, stackCategories, stackSection } from '../data/stack'
 import { ui } from '../data/site'
 import SectionHeader from '../components/ui/SectionHeader'
 import TechIcon from '../components/ui/TechIcon'
+import Reveal from '../components/motion/Reveal'
 
 const LEVEL_STYLE = {
   profissional: 'text-emerald-300',
@@ -18,6 +19,7 @@ export default function Stack() {
     <section id="stack" tabIndex={-1} aria-labelledby="stack-title" className="container-page py-20 outline-none sm:py-28">
       <SectionHeader id="stack-title" label={stackSection.label} number={stackSection.number} title={stackSection.title} />
 
+      <Reveal>
       <div role="group" aria-label={ui.stack.filterLabel} className="flex flex-wrap gap-2">
         {stackCategories.map((c) => {
           const active = c.id === category
@@ -53,6 +55,7 @@ export default function Stack() {
           </li>
         ))}
       </ul>
+      </Reveal>
     </section>
   )
 }

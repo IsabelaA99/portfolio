@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { experience, experienceSection } from '../data/experience'
 import SectionHeader from '../components/ui/SectionHeader'
 import { PlusIcon } from '../components/ui/Icons'
+import Reveal from '../components/motion/Reveal'
 
 export default function Experience() {
   const [openId, setOpenId] = useState(experience[0]?.id)
@@ -13,12 +14,12 @@ export default function Experience() {
       </SectionHeader>
 
       <ul className="flex flex-col gap-3">
-        {experience.map((job) => {
+        {experience.map((job, i) => {
           const open = openId === job.id
           const panelId = `exp-panel-${job.id}`
           const buttonId = `exp-button-${job.id}`
           return (
-            <li key={job.id} className={`card ${open ? 'border-accent/40' : 'hover:border-white/20'}`}>
+            <Reveal as="li" delay={i * 0.06} key={job.id} className={`card ${open ? 'border-accent/40' : 'hover:border-white/20'}`}>
               <h3>
                 <button
                   id={buttonId}
@@ -47,7 +48,7 @@ export default function Experience() {
                   ))}
                 </ul>
               </div>
-            </li>
+            </Reveal>
           )
         })}
       </ul>

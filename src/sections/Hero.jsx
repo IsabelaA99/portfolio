@@ -4,6 +4,7 @@ import { profile } from '../data/profile'
 import { ui } from '../data/site'
 import BadgeFallback from '../components/badge/BadgeFallback'
 import ResumeModal from '../components/ResumeModal'
+import Reveal from '../components/motion/Reveal'
 import { ArrowIcon, GitHubIcon, LinkedInIcon } from '../components/ui/Icons'
 
 export default function Hero() {
@@ -49,9 +50,9 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="relative flex justify-center lg:-mt-24 lg:self-start">
+        <Reveal delay={0.15} y={-24} className="relative flex justify-center lg:-mt-24 lg:self-start">
           <BadgeFallback />
-        </div>
+        </Reveal>
       </div>
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
     </section>
