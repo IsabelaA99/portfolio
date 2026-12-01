@@ -21,9 +21,9 @@ export const profile = {
   contactEmail: import.meta.env.VITE_CONTACT_EMAIL || '',
 
   resume: {
-    // TODO: gerar o PDF do currículo SEM telefone e e-mail e salvar em public/curriculo.pdf
+    // Versão pública, sem telefone e e-mail. Fonte: resume/curriculo.html → `npm run resume`
     file: '/curriculo.pdf',
-    available: false,
+    available: true,
   },
 
   photo: {
@@ -66,14 +66,9 @@ export const about = {
       place: 'UNICEPLAC · concluído',
     },
     {
-      period: 'Set/2026 – atual', // TODO: confirmar término previsto (Abr/2027?)
+      period: 'Set/2026 – Abr/2027 (previsto)',
       title: 'Residência em Inteligência Artificial',
       place: 'Instituto Eldorado e UnB · PBIA/MCTI e Softex',
-    },
-    {
-      period: 'Em andamento', // TODO: informar ano de início do curso na UCB
-      title: 'Engenharia de Software',
-      place: 'Universidade Católica de Brasília · 1º semestre',
     },
   ],
 }

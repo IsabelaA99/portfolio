@@ -36,6 +36,7 @@ export const ui = {
     back: 'Voltar',
     breadcrumbLabel: 'Trilha de navegação',
     role: 'Meu papel',
+    officialTitle: 'Título na equipe',
     team: 'Equipe',
     period: 'Quando',
     context: 'Contexto',

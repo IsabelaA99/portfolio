@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { stack, stackCategories, stackSection } from '../data/stack'
 import { ui } from '../data/site'
 import SectionHeader from '../components/ui/SectionHeader'
+import TechIcon from '../components/ui/TechIcon'
 
 const LEVEL_STYLE = {
   profissional: 'text-emerald-300',
@@ -44,9 +45,7 @@ export default function Stack() {
       <ul className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" data-testid="stack-list">
         {items.map((t) => (
           <li key={t.name} className="card flex items-center gap-3 p-4 hover:border-accent/40">
-            <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-space-800 font-display text-sm font-bold text-accent">
-              {t.abbr}
-            </span>
+            <TechIcon tech={t} />
             <span className="min-w-0">
               <span className="block font-medium leading-tight">{t.name}</span>
               <span className={`block text-xs ${LEVEL_STYLE[t.level]}`}>{stackSection.levels[t.level]}</span>

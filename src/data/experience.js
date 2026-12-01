@@ -13,7 +13,7 @@ export const experience = [
     id: 'residencia-ia',
     role: 'Residente em Inteligência Artificial',
     company: 'Instituto Eldorado e UnB',
-    period: 'Set/2026 – atual', // TODO: confirmar término previsto (Abr/2027?)
+    period: 'Set/2026 – Abr/2027',
     mode: 'Presencial',
     highlights: [
       'Programa de formação prática em IA (PBIA/MCTI e Softex) com Challenge Based Learning, em equipes de 5 pessoas.',

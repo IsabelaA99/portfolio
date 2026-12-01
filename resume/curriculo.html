@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  Versão pública do currículo (sem telefone e e-mail).
+  Gerar o PDF:  npm run resume   (usa o Chrome em modo headless)
+  Conteúdo igual ao currículo LaTeX da Isabela; só os dados de contato pessoais foram retirados.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Currículo — Isabela França Potokhotski</title>
+<style>
+  @page { size: letter; margin: 0.45in 0.5in; }
+  * { box-sizing: border-box; }
+  body { font-family: "Latin Modern Roman", "CMU Serif", "Times New Roman", Georgia, serif; font-size: 10.6pt; line-height: 1.28; color: #000; margin: 0; }
+  a { color: inherit; }
+  header { text-align: center; margin-bottom: 6pt; }
+  h1 { font-variant: small-caps; font-size: 24pt; font-weight: 700; margin: 0 0 2pt; letter-spacing: 0.5pt; }
+  .contact { font-size: 9.6pt; }
+  .contact a { text-decoration: underline; }
+  h2 { font-variant: small-caps; font-weight: 400; font-size: 13pt; margin: 9pt 0 4pt; border-bottom: 0.8pt solid #000; padding-bottom: 1pt; }
+  .entry { margin: 0 0 5pt 10pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .row .l { font-weight: 700; }
+  .sub { font-style: italic; font-size: 9.6pt; }
+  ul { margin: 2pt 0 0 0; padding-left: 22pt; }
+  li { font-size: 9.6pt; margin-bottom: 1.5pt; }
+  .proj { font-size: 9.6pt; }
+  .skills { margin-left: 10pt; font-size: 9.6pt; }
+  .skills p { margin: 0 0 1pt; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Isabela França Potokhotski</h1>
+  <div class="contact">
+    Brasília, DF &nbsp;|&nbsp;
+    <a href="https://www.linkedin.com/in/isabela-potokhotski/">LinkedIn</a> &nbsp;|&nbsp;
+    <a href="https://github.com/IsabelaA99">GitHub</a>
+  </div>
+</header>
+
+<h2>Formação</h2>
+<div class="entry">
+  <div class="row"><span class="l">UNICEPLAC</span><span>Brasília, DF</span></div>
+  <div class="row sub"><span>Análise e Desenvolvimento de Sistemas (concluído)</span><span>2024 – 2026</span></div>
+</div>
+
+<h2>Experiência</h2>
+<div class="entry">
+  <div class="row"><span class="l">Residente em Inteligência Artificial</span><span>Set 2026 – Atual</span></div>
+  <div class="row sub"><span>Instituto Eldorado e UnB (programa de formação prática)</span><span>Presencial</span></div>
+  <ul>
+    <li>Programa de formação prática em IA (PBIA/MCTI e Softex), com metodologia Challenge Based Learning (CBL). Projeto Fake Eyes (detecção de desinformação, equipe de 5 pessoas): análise exploratória, limpeza e padronização de bases de notícias em português com Python. <a href="https://github.com/IsabelaA99/fakenews">GitHub</a></li>
+    <li>Experimentos de classificação de texto (NLP) com regressão logística e BERTimbau, com comparação de desempenho entre os modelos (benchmark).</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="l">Estagiária de BI e Análise de Dados</span><span>Set 2025 – Set 2026</span></div>
+  <div class="row sub"><span>Ministério dos Transportes</span><span>Presencial</span></div>
+  <ul>
+    <li>Levantamento e refinamento de requisitos com usuários das áreas de negócio, em rotina ágil com reuniões e alinhamentos.</li>
+    <li>Participação no SGRO, sistema em Java/Spring Boot para cadastro de empreendimentos rodoviários que substitui o controle em SharePoint: análise, revisão de código, desenvolvimento e validação dos dados migrados para o sistema.</li>
+    <li>Migração de dados de planilhas Excel para SharePoint, tratamento de dados no Power Query e consultas SQL para conexão de dados ao Power BI.</li>
+    <li>Construção de dashboards e indicadores em Power BI e Excel; desenvolvimento e manutenção de soluções em Power Apps e SharePoint para automação de processos internos.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span class="l">Desenvolvedora Full Stack</span><span>Mar 2025 – Dez 2025</span></div>
+  <div class="row sub"><span>Empresa Júnior da UNICEPLAC</span><span>Brasília, DF</span></div>
+  <ul>
+    <li>Desenvolvimento frontend e backend com React, TypeScript, JavaScript, HTML e CSS, em equipe com Scrum e Kanban; scripts em Python e integração com APIs de IA, incluindo análise de sentimentos.</li>
+    <li>Rosa IA: chatbot de prevenção do câncer de mama integrado ao WhatsApp (Twilio) e ao Google Gemini via API, incluindo a escrita do prompt de sistema; interface em React/Vite, scripts em Python, documentação e testes. Também registrado como iniciação científica. <a href="https://github.com/IsabelaA99/rosa-ia">GitHub</a></li>
+  </ul>
+</div>
+
+<h2>Projetos</h2>
+<div class="entry">
+  <div class="row proj"><span><b>Instabytes</b> | <i>Node.js, Express, MongoDB, Multer, Gemini API, Google Cloud</i> | <a href="https://github.com/IsabelaA99/Instabytes">GitHub</a></span><span>2025</span></div>
+  <ul>
+    <li>Projeto guiado da Imersão Dev Back-End (Alura): API REST em Node.js e Express organizada em rotas, controllers e models, com persistência em MongoDB, upload de imagens com Multer, geração de descrições de imagens via API do Gemini e publicação da API no Google Cloud.</li>
+  </ul>
+</div>
+
+<h2>Cursos e Certificações</h2>
+<div class="entry">
+  <div class="row proj"><span><b>Claude Code 101</b> | <i>Anthropic Academy</i></span><span>2026</span></div>
+  <div class="row proj"><span><b>Python Essentials 1</b> | <i>Cisco</i></span><span>2026</span></div>
+  <div class="row proj"><span><b>Scrum Fundamentals Certified (SFC)</b> | <i>SCRUMstudy</i></span><span>2025</span></div>
+</div>
+
+<h2>Habilidades Técnicas</h2>
+<div class="skills">
+  <p><b>Linguagens</b>: Python, JavaScript, TypeScript, SQL, Java</p>
+  <p><b>IA e LLMs</b>: API do Google Gemini, engenharia de prompt; NLP com BERTimbau (Hugging Face); uso diário de Claude Code, Copilot, Codex e Cursor</p>
+  <p><b>Dados</b>: Power BI, Power Query, Excel; pandas e scikit-learn (nível inicial)</p>
+  <p><b>Backend e Bancos</b>: APIs REST, Node.js, Express, PostgreSQL, MongoDB, Prisma; FastAPI (inicial); Spring Boot (contato)</p>
+  <p><b>Infra e Frontend</b>: Git, GitHub, Postman; Google Cloud (deploy de projeto); Docker e Azure (nível inicial); React, Vite, HTML, CSS</p>
+  <p><b>Idiomas</b>: Português (nativo), Inglês (intermediário), Espanhol (básico)</p>
+</div>
+</body>
+</html>

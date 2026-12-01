@@ -27,8 +27,8 @@ export const projects = [
     period: 'Nov/2026',
     context: 'Residência em IA (Challenge 2) · Instituto Eldorado e UnB',
     team: 'Equipe de 5 pessoas',
-    // TODO: confirmar o título do papel; o README do projeto diz "Operação".
     role: 'Desenvolvedora de IA / Backend — Agente Planejador',
+    officialTitle: 'Operação', // título formal na equipe (README do projeto)
     stack: ['Python', 'FastAPI', 'Pydantic v2', 'Ollama', 'Supabase + pgvector', 'JavaScript', 'GitHub Actions', 'pytest'],
     skills: [
       'Orquestração de agentes com LLM',

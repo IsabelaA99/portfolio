@@ -9,13 +9,15 @@
     "preview": "vite preview",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "resume": "node scripts/build-resume.js"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
