@@ -10,7 +10,7 @@
   --color-muted: #a3adc4; /* texto secundário (≥ 7:1 sobre o fundo) */
   --color-line: rgb(255 255 255 / 0.09); /* bordas translúcidas */
   --color-accent: #60a5fa; /* azul */
-  --color-accent-strong: #3b82f6;
+  --color-accent-strong: #2563eb; /* branco sobre ele: 5,2:1 (AA) */
   --color-violet: #a78bfa;
 
   /* Tipografia */

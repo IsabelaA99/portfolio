@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="font-display text-6xl font-bold text-gradient">404</p>
       <h1 className="font-display text-3xl font-bold">{ui.notFoundTitle}</h1>
       <p className="text-muted">{ui.notFoundBody}</p>
-      <Link to="/" className="rounded-full bg-accent-strong px-5 py-2.5 font-medium text-white hover:bg-accent">
+      <Link to="/" className="rounded-full bg-accent-strong px-5 py-2.5 font-medium text-white hover:bg-blue-700">
         {ui.backHome}
       </Link>
     </section>

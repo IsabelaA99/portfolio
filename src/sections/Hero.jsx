@@ -27,7 +27,7 @@ export default function Hero() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               to={{ pathname: '/', hash: '#projetos' }}
-              className="inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 font-medium text-white shadow-[0_8px_30px_-8px_rgb(59_130_246/0.8)] transition hover:bg-accent"
+              className="inline-flex items-center gap-2 rounded-full bg-accent-strong px-6 py-3 font-medium text-white shadow-[0_8px_30px_-8px_rgb(59_130_246/0.8)] transition hover:bg-blue-700"
             >
               {ui.hero.ctaProjects} <ArrowIcon />
             </Link>

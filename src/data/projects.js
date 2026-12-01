@@ -1,8 +1,8 @@
 // Projetos em destaque. A ordem do array é a ordem de exibição.
 //
 // Para adicionar um projeto: copie um objeto, troque os campos e, se quiser,
-// coloque a capa em src/assets/projects/<slug>.(jpg|png|webp) e informe em `cover`.
-// Sem capa, o site gera uma automaticamente com `accent`.
+// coloque a capa em public/projects/<slug>.jpg (16:9) e informe `cover: '/projects/<slug>.jpg'`.
+// Sem capa, o site gera uma automaticamente com as cores de `accent`.
 //
 // Campos:
 //   slug, title, tagline (1 linha), summary (até 2 linhas no cartão), period, context,
@@ -43,7 +43,7 @@ export const projects = [
     ],
     links: {
       // Repositório privado: o site mostra o aviso e não linka o código.
-      // TODO: adicionar prints ou GIF da demo em src/assets/projects/
+      // TODO: adicionar prints ou GIF da demo em public/projects/ (sem expor código)
       repo: null,
       repoPrivate: true,
       demo: null,

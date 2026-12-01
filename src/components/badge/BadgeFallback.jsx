@@ -30,8 +30,8 @@ export default function BadgeFallback({ className = '' }) {
               <img
                 src={foto}
                 alt={profile.photo.alt}
-                width="600"
-                height="800"
+                width="480"
+                height="640"
                 className="aspect-[3/4] w-full rounded-xl object-cover"
               />
             ) : (

@@ -64,7 +64,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={!hasEmail}
-            className="inline-flex items-center gap-2 self-start rounded-full bg-accent-strong px-6 py-3 font-medium text-white transition hover:bg-accent disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-2 self-start rounded-full bg-accent-strong px-6 py-3 font-medium text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {t.submit} <ArrowIcon />
           </button>

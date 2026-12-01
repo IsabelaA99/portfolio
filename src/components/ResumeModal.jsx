@@ -21,7 +21,7 @@ export default function ResumeModal({ open, onClose }) {
             href={profile.links.linkedin}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-accent-strong px-5 py-2.5 font-medium text-white hover:bg-accent"
+            className="inline-flex items-center gap-2 rounded-full bg-accent-strong px-5 py-2.5 font-medium text-white hover:bg-blue-700"
           >
             <LinkedInIcon /> LinkedIn
           </a>
