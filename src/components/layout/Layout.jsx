@@ -3,10 +3,11 @@ import { Outlet, useLocation } from 'react-router-dom'
 import { ui } from '../../data/site'
 import NavPill from './NavPill'
 import Starfield from './Starfield'
+import Footer from './Footer'
 
 /** Rola até a âncora (#secao) ou ao topo quando a rota muda. */
 function ScrollManager() {
-  const { pathname, hash } = useLocation()
+  const { pathname, hash, key } = useLocation()
 
   useEffect(() => {
     if (hash) {
@@ -22,7 +23,8 @@ function ScrollManager() {
     } else {
       window.scrollTo(0, 0)
     }
-  }, [pathname, hash])
+    // `key` muda a cada clique, então clicar de novo no mesmo item do menu também rola
+  }, [pathname, hash, key])
 
   return null
 }
@@ -42,6 +44,7 @@ export default function Layout() {
       <main id="conteudo" tabIndex={-1} className="outline-none">
         <Outlet />
       </main>
+      <Footer />
     </>
   )
 }

@@ -82,3 +82,14 @@
     padding-inline: 2rem;
   }
 }
+
+/* Balanço suave do crachá estático (desligado com prefers-reduced-motion via motion-safe:) */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
