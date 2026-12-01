@@ -19,7 +19,7 @@ export default function BadgeFallback({ className = '' }) {
       {/* presilha */}
       <div aria-hidden="true" className="-mt-1 h-5 w-12 rounded-md border border-white/25 bg-gradient-to-b from-slate-300 to-slate-500" />
 
-      <div className="motion-safe:animate-[sway_6s_ease-in-out_infinite] origin-top -mt-1 w-full">
+      <div className="motion-safe:animate-[sway_9s_ease-in-out_infinite] origin-top -mt-1 w-full">
         <div className="card overflow-hidden p-0 shadow-[var(--shadow-glow)]">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <span className="font-display text-xs font-semibold tracking-[0.2em] text-accent uppercase">Portfolio</span>

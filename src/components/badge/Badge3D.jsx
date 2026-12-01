@@ -89,7 +89,9 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
   const [dragged, drag] = useState(false)
   const [hovered, hover] = useState(false)
 
-  const segment = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 2, linearDamping: 2 }
+  // Amortecimento alto: o crachá para de balançar rápido depois de solto.
+  const segment = { type: 'dynamic', canSleep: true, colliders: false, angularDamping: 4, linearDamping: 4 }
+  const cardDamping = { angularDamping: 8, linearDamping: 3 }
   useRopeJoint(fixed, j1, [[0, 0, 0], [0, 0, 0], 1])
   useRopeJoint(j1, j2, [[0, 0, 0], [0, 0, 0], 1])
   useRopeJoint(j2, j3, [[0, 0, 0], [0, 0, 0], 1])
@@ -123,10 +125,10 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
     curve.points[2].copy(j1.current.lerped)
     curve.points[3].copy(fixed.current.translation())
     band.current.geometry.setPoints(curve.getPoints(32))
-    // tende a voltar de frente para a câmera
+    // volta devagar a ficar de frente para a câmera, sem girar para lá e para cá
     ang.copy(card.current.angvel())
     rot.copy(card.current.rotation())
-    card.current.setAngvel({ x: ang.x, y: ang.y - rot.y * 0.25, z: ang.z })
+    card.current.setAngvel({ x: ang.x * 0.9, y: ang.y * 0.9 - rot.y * 0.12, z: ang.z * 0.9 })
   })
 
   const onPointerDown = (e) => {
@@ -147,16 +149,22 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
     <>
       <group position={[0, 4, 0]}>
         <RigidBody ref={fixed} {...segment} type="fixed" />
-        <RigidBody position={[0.5, 0, 0]} ref={j1} {...segment}>
+        <RigidBody position={[0, -1, 0]} ref={j1} {...segment}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1, 0, 0]} ref={j2} {...segment}>
+        <RigidBody position={[0, -2, 0]} ref={j2} {...segment}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[1.5, 0, 0]} ref={j3} {...segment}>
+        <RigidBody position={[0, -3, 0]} ref={j3} {...segment}>
           <BallCollider args={[0.1]} />
         </RigidBody>
-        <RigidBody position={[2, 0, 0]} ref={card} {...segment} type={dragged ? 'kinematicPosition' : 'dynamic'}>
+        <RigidBody
+          position={[0, -3 - (CARD_H / 2 - 0.02), 0]}
+          ref={card}
+          {...segment}
+          {...cardDamping}
+          type={dragged ? 'kinematicPosition' : 'dynamic'}
+        >
           <CuboidCollider args={[CARD_W / 2, CARD_H / 2, 0.02]} />
           <group
             onPointerOver={() => hover(true)}
@@ -220,7 +228,7 @@ export default function Badge3D({ label }) {
         <ambientLight intensity={1.2} />
         <directionalLight position={[3, 5, 5]} intensity={2} />
         <directionalLight position={[-4, -2, 3]} intensity={0.6} color="#a78bfa" />
-        <Physics gravity={[0, -40, 0]} timeStep={1 / 60} interpolate paused={!inView}>
+        <Physics gravity={[0, -28, 0]} timeStep={1 / 60} interpolate paused={!inView}>
           <Band />
         </Physics>
       </Canvas>

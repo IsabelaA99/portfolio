@@ -87,9 +87,9 @@
 @keyframes sway {
   0%,
   100% {
-    transform: rotate(-1.5deg);
+    transform: rotate(-0.6deg);
   }
   50% {
-    transform: rotate(1.5deg);
+    transform: rotate(0.6deg);
   }
 }
