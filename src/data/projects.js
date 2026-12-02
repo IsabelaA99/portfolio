@@ -44,13 +44,25 @@ export const projects = [
       'Git e pull requests em equipe',
     ],
     links: {
-      // Repositório privado: o site mostra o aviso e não linka o código.
-      // TODO: adicionar prints ou GIF da demo em public/projects/ (sem expor código)
+      // Repositório privado: o site mostra o aviso e não linka o código. Os prints mostram só a interface.
       repo: null,
       repoPrivate: true,
       demo: null,
     },
-    cover: null,
+    cover: '/projects/bsbora/explorar.jpg',
+    coverAlt: 'Tela inicial do BSBora: chat de passeios e destaque para planejar o mês no Distrito Federal',
+    gallery: [
+      {
+        src: '/projects/bsbora/plano-com-custo.jpg',
+        alt: 'Formulário Plano com custo, com campo para anexar cartaz, origem, data, participantes e orçamento',
+        caption: 'Plano com custo: aciona o orquestrador que implementei. O anexo de cartaz usa a rota de planejamento por cartaz.',
+      },
+      {
+        src: '/projects/bsbora/passeios.jpg',
+        alt: 'Catálogo de passeios com custo estimado por grupo e painel de orçamento do mês',
+        caption: 'Catálogo com custo estimado por grupo e orçamento do mês (interface da equipe).',
+      },
+    ],
     accent: ['#3b82f6', '#22d3ee'],
     highlights: [
       { value: '30/30', label: 'resultados reproduzidos na avaliação offline' },
@@ -88,8 +100,8 @@ export const projects = [
       'Avaliação offline reprodutível: 30 de 30 resultados idênticos ao experimento gravado.',
       'Em 50 perguntas, o gatilho de busca concordou com o esperado em 48 e acionaria a web em 20% dos casos.',
       'O gatilho decide em menos de 1 ms por pergunta, sem chamada de rede.',
-      // TODO: reconferir com git log/pytest antes de trocar por "78 testes em 4 suítes".
-      'Dezenas de testes automatizados escritos por mim em 4 suítes (Planejador, cartaz, intenção e gatilho web).',
+      // Conferido em 02/12/2026: pytest --collect-only nas 4 suítes criadas por mim (78 funções, 166 casos).
+      '78 testes automatizados escritos por mim em 4 suítes (Planejador, cartaz, intenção e gatilho web), somando 166 casos com parametrização.',
     ],
     learnings: [
       'Contratos e mocks primeiro permitem que cinco pessoas trabalhem em paralelo sem travar umas às outras.',
