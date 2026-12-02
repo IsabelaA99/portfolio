@@ -22,6 +22,9 @@ class Fallback3D extends Component {
   static getDerivedStateFromError() {
     return { failed: true }
   }
+  componentDidCatch(error, info) {
+    console.error('[Crachá 3D] falhou, usando o crachá estático:', error, info.componentStack)
+  }
   render() {
     return this.state.failed ? this.props.fallback : this.props.children
   }

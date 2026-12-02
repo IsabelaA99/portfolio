@@ -208,6 +208,8 @@ function Band({ maxSpeed = 50, minSpeed = 10 }) {
 export default function Badge3D({ label }) {
   const wrapper = useRef(null)
   const [inView, setInView] = useState(true)
+  const [canvasEl, setCanvasEl] = useState(null)
+  const [contextLost, setContextLost] = useState(false)
 
   useEffect(() => {
     const el = wrapper.current
@@ -217,6 +219,21 @@ export default function Badge3D({ label }) {
     return () => io.disconnect()
   }, [])
 
+  // A perda do contexto WebGL não lança exceção nenhuma: o canvas só fica vazio.
+  // O listener marca o estado e o erro é lançado no render, onde o Fallback3D
+  // (error boundary em Badge.jsx) consegue capturá-lo e mostrar o crachá estático.
+  useEffect(() => {
+    if (!canvasEl) return
+    const onLost = (event) => {
+      event.preventDefault()
+      setContextLost(true)
+    }
+    canvasEl.addEventListener('webglcontextlost', onLost)
+    return () => canvasEl.removeEventListener('webglcontextlost', onLost)
+  }, [canvasEl])
+
+  if (contextLost) throw new Error('Contexto WebGL perdido')
+
   return (
     <div ref={wrapper} role="img" aria-label={label} className="relative h-[40rem] w-[min(36rem,40vw)] shrink-0 touch-none">
       <Canvas
@@ -224,6 +241,7 @@ export default function Badge3D({ label }) {
         dpr={[1, 1.75]}
         gl={{ alpha: true, antialias: true, powerPreference: 'low-power' }}
         frameloop={inView ? 'always' : 'never'}
+        onCreated={({ gl }) => setCanvasEl(gl.domElement)}
       >
         <ambientLight intensity={1.2} />
         <directionalLight position={[3, 5, 5]} intensity={2} />

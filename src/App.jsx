@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LazyMotion, domAnimation } from 'framer-motion'
+import AppErrorBoundary from './components/layout/AppErrorBoundary'
 import Loader from './components/layout/Loader'
 import Layout from './components/layout/Layout'
 import Home from './pages/Home'
@@ -20,11 +21,13 @@ export function AppRoutes() {
 
 export default function App() {
   return (
-    <LazyMotion features={domAnimation}>
-      <BrowserRouter>
-        <Loader />
-        <AppRoutes />
-      </BrowserRouter>
-    </LazyMotion>
+    <AppErrorBoundary>
+      <LazyMotion features={domAnimation}>
+        <BrowserRouter>
+          <Loader />
+          <AppRoutes />
+        </BrowserRouter>
+      </LazyMotion>
+    </AppErrorBoundary>
   )
 }

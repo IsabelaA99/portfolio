@@ -16,6 +16,9 @@ export const ui = {
   notFoundTitle: 'Página não encontrada',
   notFoundBody: 'O endereço não existe ou foi movido.',
   backHome: 'Voltar ao início',
+  errorTitle: 'Algo deu errado',
+  errorBody: 'Um erro inesperado impediu a página de carregar. Tente recarregar.',
+  reload: 'Recarregar',
 
   hero: {
     ctaProjects: 'Ver projetos',
