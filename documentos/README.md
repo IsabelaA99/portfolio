@@ -30,7 +30,6 @@ Todos os itens abaixo ficam em `src/data/projects.js`.
 | --- | --- | --- |
 | BSBora | Prints ou GIF da demo. O repositório é privado, então hoje o site mostra só uma capa gerada. | Salve as imagens em `public/projects/` (por exemplo, `bsbora.jpg`, formato 16:9) e preencha `cover: '/projects/bsbora.jpg'`. Não mostre código do repositório privado. |
 | BSBora | Número de testes. O site diz "dezenas de testes"; o texto original falava em 78 testes em 4 suítes. | No repositório do BSBora, rode `git log --author="Isabela" --oneline` e `pytest --collect-only -q` nos arquivos de teste que você escreveu. Se confirmar 78, troque o texto em `results`. |
-| Apura | Link do repositório do chatbot de WhatsApp (`apura-whatsapp`). | Se o repositório for público, adicione-o em `links.extra`. Se for privado, deixe como está. |
 | Rosa IA | Link da landing page publicada. | Se ela estiver no ar (Vercel), preencha `demo` com o endereço. |
 
 ## 4. Certificados

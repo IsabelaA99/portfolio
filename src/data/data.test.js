@@ -26,8 +26,8 @@ describe('dados', () => {
     }
   })
 
-  it('ordem de exibição: BSBora, Apura, Rosa IA', () => {
-    expect(projects.slice(0, 3).map((p) => p.slug)).toEqual(['bsbora', 'apura', 'rosa-ia'])
+  it('ordem de exibição: BSBora, Aprova, Rosa IA', () => {
+    expect(projects.slice(0, 3).map((p) => p.slug)).toEqual(['bsbora', 'aprova', 'rosa-ia'])
   })
 
   it('toda tecnologia pertence a uma categoria existente', () => {
