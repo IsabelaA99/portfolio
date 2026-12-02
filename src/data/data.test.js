@@ -16,6 +16,13 @@ describe('dados', () => {
       expect(Array.isArray(p.stack) && p.stack.length).toBeTruthy()
       expect(Array.isArray(p.contributions) && p.contributions.length).toBeTruthy()
       expect(p.accent).toHaveLength(2)
+      for (const h of p.highlights ?? []) {
+        expect(h.value && h.label, `${p.slug}.highlights`).toBeTruthy()
+      }
+      for (const img of p.gallery ?? []) {
+        expect(img.src, `${p.slug}.gallery.src`).toMatch(new RegExp(`^/projects/${p.slug}/`))
+        expect(img.alt, `${p.slug}.gallery.alt`).toBeTruthy()
+      }
     }
   })
 

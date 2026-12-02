@@ -8,11 +8,11 @@ import { profile } from '../../data/profile'
 export default function BadgeFallback({ className = '' }) {
   return (
     <figure
-      className={`relative mx-auto flex w-[15rem] flex-col items-center sm:w-[17rem] ${className}`}
+      className={`relative mx-auto flex w-[11.5rem] flex-col items-center sm:w-[17rem] ${className}`}
       aria-label={`Crachá de ${profile.shortName}`}
     >
-      {/* fita */}
-      <div aria-hidden="true" className="relative h-24 w-9 sm:h-32">
+      {/* fita (mais curta no celular, para o conteúdo aparecer antes) */}
+      <div aria-hidden="true" className="relative h-14 w-7 sm:h-32 sm:w-9">
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-accent-strong/80 to-accent-strong [mask-image:linear-gradient(to_bottom,transparent,black_25%)]" />
         <div className="absolute inset-y-0 left-1/2 w-px -translate-x-1/2 bg-white/20" />
       </div>

@@ -7,8 +7,10 @@
 // Campos:
 //   slug, title, tagline (1 linha), summary (até 2 linhas no cartão), period, context,
 //   team, role, stack[], skills[] (chips da página de detalhe), status (opcional),
-//   links { repo, repoPrivate, demo, extra[] }, cover, accent,
-//   problem, solution, contributions[{ title, body }], results[], learnings[]
+//   links { repo, repoPrivate, demo, extra[] }, cover, coverAlt (o que a imagem da capa mostra), accent,
+//   problem, solution (até 3 linhas cada), contributions[{ title, body }], results[], learnings[]
+//   highlights[{ value, label }] (opcional: 3 ou 4 números do bloco "Em 30 segundos")
+//   gallery[{ src, alt, caption }] (opcional: prints em public/projects/<slug>/, até 1600 px de largura)
 
 export const projectsSection = {
   label: 'Projetos',
@@ -50,10 +52,16 @@ export const projects = [
     },
     cover: null,
     accent: ['#3b82f6', '#22d3ee'],
+    highlights: [
+      { value: '30/30', label: 'resultados reproduzidos na avaliação offline' },
+      { value: '48/50', label: 'acertos do gatilho de busca web' },
+      { value: '< 1 ms', label: 'para o gatilho decidir, sem chamada de rede' },
+      { value: '0', label: 'dados enviados a provedores de nuvem (LLM local)' },
+    ],
     problem:
-      'Quem mora no DF ou visita a cidade tem pouco tempo e orçamento curto, e as informações de passeios, eventos e transporte estão espalhadas. Montar um roteiro que caiba no bolso exige cruzar tudo isso à mão.',
+      'Quem mora no DF ou visita a cidade tem pouco tempo e orçamento curto, e as informações de passeios, eventos e transporte estão espalhadas. Montar um roteiro que caiba no bolso exige cruzar tudo à mão.',
     solution:
-      'A pessoa informa gostos, dias livres e orçamento. Um orquestrador coordena agentes de Eventos, Transporte e Financeiro, sugere passeios, justifica cada um e fecha o custo total com transporte e saldo. Um chat responde com base num catálogo recuperado por busca vetorial. O modelo roda localmente, então nenhum dado vai para provedores de nuvem.',
+      'A pessoa informa gostos, dias livres e orçamento. Um orquestrador coordena agentes de Eventos, Transporte e Financeiro e devolve passeios justificados, com custo total e saldo; um chat com RAG responde a partir do catálogo. O LLM roda localmente, sem enviar dados para a nuvem.',
     contributions: [
       {
         title: 'Agente Planejador',
@@ -169,6 +177,11 @@ export const projects = [
     },
     cover: null,
     accent: ['#f472b6', '#fb7185'],
+    highlights: [
+      { value: '3', label: 'fontes oficiais no prompt (INCA, Ministério da Saúde e OMS)' },
+      { value: 'DOI', label: 'resumo publicado em anais científicos' },
+      { value: '2025', label: 'iniciação científica concluída' },
+    ],
     problem:
       'Informação confiável sobre prevenção, sintomas e exames de câncer de mama nem sempre chega a quem precisa, e o primeiro lugar onde muita gente pergunta é o WhatsApp.',
     solution:

@@ -50,7 +50,9 @@ Nenhum texto fica dentro dos componentes. Tudo está em `src/data/`:
 1. Abra `src/data/projects.js` e copie um dos objetos do array `projects`.
 2. Troque os campos. Os obrigatórios são `slug` (minúsculas e hífens), `title`, `summary`, `role`, `problem`, `solution`, `stack`, `contributions` e `accent` (duas cores).
 3. Capa (opcional): salve a imagem em `public/projects/<slug>.jpg` (16:9) e informe `cover: '/projects/<slug>.jpg'`. Sem capa, o site gera uma com as cores de `accent`.
-4. Rode `npm test`: o teste de dados confere se o projeto novo tem tudo o que a página precisa.
+4. Destaques (opcional): `highlights: [{ value: '48/50', label: 'acertos do gatilho' }]`, com 3 ou 4 números que aparecem no bloco "Em 30 segundos".
+5. Prints (opcional): salve em `public/projects/<slug>/` (JPG ou WebP, até 1600 px de largura) e liste em `gallery: [{ src: '/projects/<slug>/tela.jpg', alt: 'o que a tela mostra', caption: 'legenda curta' }]`.
+6. Rode `npm test`: o teste de dados confere se o projeto novo tem tudo o que a página precisa.
 
 A ordem do array é a ordem no site, e a página `/projetos/<slug>` é criada automaticamente.
 

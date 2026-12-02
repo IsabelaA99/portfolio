@@ -30,6 +30,13 @@ describe('página de detalhe do projeto', () => {
     expect(screen.queryByRole('link', { name: /^repositório$/i })).not.toBeInTheDocument()
   })
 
+  it('mostra os destaques "Em 30 segundos" quando o projeto tem highlights', () => {
+    renderAt('/projetos/bsbora')
+    const bloco = screen.getByRole('region', { name: /em 30 segundos/i })
+    expect(within(bloco).getByText('48/50')).toBeInTheDocument()
+    expect(within(bloco).getByText(/gatilho de busca web/i)).toBeInTheDocument()
+  })
+
   it('slug inexistente mostra 404', () => {
     renderAt('/projetos/nao-existe')
     expect(screen.getByRole('heading', { name: /página não encontrada/i })).toBeInTheDocument()

@@ -44,12 +44,13 @@ export default function Stack() {
         <span className="font-semibold text-ink">{items.length}</span> {ui.stack.countSuffix}
       </p>
 
-      <ul className="mt-4 grid grid-cols-1 gap-3 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4" data-testid="stack-list">
+      {/* 2 colunas compactas já no celular: com 1 coluna a lista passava de 2.500 px de rolagem. */}
+      <ul className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3 lg:grid-cols-4" data-testid="stack-list">
         {items.map((t) => (
-          <li key={t.name} className="card flex items-center gap-3 p-4 hover:border-accent/40">
+          <li key={t.name} className="card flex items-center gap-2.5 p-3 hover:border-accent/40 sm:gap-3 sm:p-4">
             <TechIcon tech={t} />
             <span className="min-w-0">
-              <span className="block font-medium leading-tight">{t.name}</span>
+              <span className="block text-sm font-medium leading-tight break-words sm:text-base">{t.name}</span>
               <span className={`block text-xs ${LEVEL_STYLE[t.level]}`}>{stackSection.levels[t.level]}</span>
             </span>
           </li>

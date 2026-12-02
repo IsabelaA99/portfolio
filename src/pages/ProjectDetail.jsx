@@ -32,6 +32,43 @@ function ExternalLink({ href, children, icon }) {
   )
 }
 
+/** Destaques numéricos do projeto: o que o recrutador deve guardar em 30 segundos. */
+function Highlights({ items, title }) {
+  return (
+    <section aria-labelledby="destaques-title" className="mt-10">
+      <h2 id="destaques-title" className="mb-4 font-display text-xs font-semibold tracking-[0.2em] text-accent uppercase">{title}</h2>
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        {items.map((h) => (
+          <div key={h.label} className="card flex flex-col p-4 sm:p-5">
+            <dt className="order-2 mt-1 text-sm leading-snug text-muted">{h.label}</dt>
+            <dd className="order-1 font-display text-2xl font-bold sm:text-3xl">
+              <span className="text-gradient">{h.value}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}
+
+/** Prints do projeto. Cada imagem abre em tamanho real numa nova aba. */
+function Gallery({ items, openLabel }) {
+  return (
+    <ul className="grid gap-4 sm:grid-cols-2">
+      {items.map((img) => (
+        <li key={img.src}>
+          <figure className="card overflow-hidden">
+            <a href={img.src} target="_blank" rel="noreferrer" aria-label={`${img.alt}. ${openLabel}`}>
+              <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover object-top" />
+            </a>
+            {img.caption && <figcaption className="px-4 py-3 text-sm text-muted">{img.caption}</figcaption>}
+          </figure>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export default function ProjectDetail() {
   const { slug } = useParams()
   const project = getProject(slug)
@@ -95,9 +132,14 @@ export default function ProjectDetail() {
         </dl>
       </header>
 
-      <div className="card mt-10 overflow-hidden">
-        <ProjectCover project={project} className="max-h-80" />
-      </div>
+      {project.highlights?.length > 0 && <Highlights items={project.highlights} title={t.highlights} />}
+
+      {/* Na página do projeto, só mostra capa se for uma imagem real (a gerada só repetiria o título). */}
+      {project.cover && (
+        <div className="card mt-10 overflow-hidden">
+          <ProjectCover project={project} className="max-h-[28rem]" />
+        </div>
+      )}
 
       <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_18rem]">
         <div>
@@ -107,6 +149,11 @@ export default function ProjectDetail() {
           <Block title={t.solution}>
             <p className="max-w-prose text-lg leading-relaxed text-muted">{project.solution}</p>
           </Block>
+          {project.gallery?.length > 0 && (
+            <Block title={t.gallery}>
+              <Gallery items={project.gallery} openLabel={t.openImage} />
+            </Block>
+          )}
           <Block title={t.contributions}>
             <ol className="flex flex-col gap-4">
               {project.contributions.map((c, i) => (
@@ -136,7 +183,8 @@ export default function ProjectDetail() {
           )}
         </div>
 
-        <aside className="flex flex-col gap-8 lg:sticky lg:top-28 lg:self-start">
+        {/* No celular, links e stack vêm logo depois dos destaques (order-first); no desktop ficam na coluna lateral. */}
+        <aside className="order-first flex flex-col gap-8 lg:sticky lg:top-28 lg:order-none lg:self-start">
           <div>
             <h2 className="mb-3 font-display text-xs font-semibold tracking-[0.2em] text-accent uppercase">{t.stack}</h2>
             <ul className="flex flex-wrap gap-1.5">
@@ -151,7 +199,7 @@ export default function ProjectDetail() {
               </ul>
             </div>
           )}
-          <div>
+          <div className="order-first lg:order-none">
             <h2 className="mb-3 font-display text-xs font-semibold tracking-[0.2em] text-accent uppercase">{t.links}</h2>
             <div className="flex flex-col items-start gap-2">
               {links.repo && (
